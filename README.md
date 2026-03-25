@@ -1,19 +1,20 @@
 # Blogicum
 
-Blogicum is a Django blog platform with user profiles, post creation/editing,
-comments, pagination, custom error pages, admin-managed categories and
-locations, image uploads, and email file backend support.
+`Blogicum` — это платформа для ведения блога на Django. В проекте есть
+профили пользователей, создание и редактирование публикаций, комментарии,
+пагинация, кастомные страницы ошибок, загрузка изображений, а также
+администрирование через панель Django.
 
-## Stack
+## Стек
 
 - Python
 - Django
 - SQLite
 - Pytest
 
-## Project Layout
+## Структура проекта
 
-The Django entry point is inside the `blogicum/` folder:
+Точка входа Django находится внутри папки `blogicum/`:
 
 ```text
 django_sprint4-main/
@@ -21,22 +22,23 @@ django_sprint4-main/
     manage.py
 ```
 
-Because of that, from the repository root you should run commands as:
+Из-за этого из корня репозитория команды нужно запускать так:
 
 ```bat
-python blogicum\manage.py <command>
+python blogicum\manage.py <команда>
 ```
 
-Or move into the `blogicum` folder and use short commands:
+Либо можно сначала перейти в папку `blogicum/` и использовать короткие
+команды:
 
 ```bat
 cd blogicum
-python manage.py <command>
+python manage.py <команда>
 ```
 
-## Quick Start
+## Быстрый запуск
 
-Open `cmd` in the repository root and run:
+Открой `cmd` в корне репозитория и выполни:
 
 ```bat
 python -m venv venv
@@ -47,61 +49,61 @@ python blogicum\manage.py migrate
 python blogicum\manage.py runserver
 ```
 
-If `pip install -r requirements.txt` fails on Windows because of a certificate
-path issue, run:
+Если на Windows команда `pip install -r requirements.txt` упадёт из-за ошибки
+с сертификатом, используй такой вариант:
 
 ```bat
 python -m pip install -r requirements.txt --cert venv\Lib\site-packages\pip\_vendor\certifi\cacert.pem
 ```
 
-Open in browser:
+После запуска проект будет доступен по адресу:
 
 ```text
 http://127.0.0.1:8000/
 ```
 
-## If You Are Already In The Folder With `manage.py`
+## Если ты уже в папке с `manage.py`
 
-Run short commands:
+Тогда можно запускать короткие команды:
 
 ```bat
 python manage.py migrate
 python manage.py runserver
 ```
 
-## Admin Panel
+## Админка
 
-Create a superuser:
+Чтобы создать суперпользователя, выполни:
 
 ```bat
 python blogicum\manage.py createsuperuser
 ```
 
-Then open:
+После этого админка будет доступна по адресу:
 
 ```text
 http://127.0.0.1:8000/admin/
 ```
 
-## Demo Data
+## Загрузка фикстур
 
-If you want to load the included fixtures:
+Если хочешь загрузить демонстрационные данные:
 
 ```bat
 cd blogicum
 python manage.py loaddata db.json
 ```
 
-## Tests
+## Тесты
 
-Run all Praktikum tests from the repository root:
+Запуск всех тестов Практикума из корня репозитория:
 
 ```bat
 python -m pytest tests -q
 ```
 
-## Notes
+## Полезные заметки
 
-- The project uses `Europe/Moscow` time zone.
-- Sent emails are stored in `blogicum/sent_emails/`.
-- Media files are stored in `blogicum/media/`.
+- В проекте установлен часовой пояс `Europe/Moscow`.
+- Все отправленные письма сохраняются в папку `blogicum/sent_emails/`.
+- Загруженные медиафайлы сохраняются в `blogicum/media/`.
